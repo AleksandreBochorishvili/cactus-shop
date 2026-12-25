@@ -1,0 +1,18 @@
+@use 'variables' as *;
+
+
+@mixin flex($justify) {
+    display: flex;
+    justify-content: $justify;
+    align-items: center;
+}
+
+@mixin button-color($color) {
+    background-color: $color;
+
+    @if $color == $green {
+        color: $black
+    } else {
+        color: white
+    }
+}

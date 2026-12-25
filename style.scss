@@ -1,0 +1,120 @@
+@use "variables" as *;
+@use 'mixin' as *;
+@use 'extend' as *;
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.header {
+  @include flex(space-between);
+  padding: 16px 5%;
+  background-color: $black;
+  color: white;
+  .logo {
+    font-weight: 800;
+  }
+  nav a {
+    color: white;
+    margin-left: $space;
+    text-decoration: none;
+    &:hover {
+      color: $green;
+    }
+  }
+}
+main {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+.main-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 380px;
+  background-color: $light-green;
+}
+.main-text {
+  @include flex(space-between);
+  align-items: flex-start;
+  flex-direction: column;
+  gap: $space ;
+}
+.btn-see {
+  display: flex;
+  justify-content: center;
+  @include button-color($dark-green);
+  @extend %button;
+  width: 140px;
+  border-color: $dark-green;
+  color: white;
+  &:hover {
+    @include button-color($green);
+    border-color: $black;
+  }
+}
+.catalog {
+  @extend %section;
+  h2 {
+    display: flex;
+    justify-content: center;
+    margin-bottom: $space;
+    font-size: 32px;
+  }
+  .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space;
+  }
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: $radius;
+  padding: 20px;
+  .icon {
+    font-size: 70px;
+    border-radius: 12px;
+    text-align: center;
+    background-color: $lilac;
+  }
+  h3 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  p {
+    flex-grow: 1;
+    color: $text-gray;
+    font-size: 15px;
+  }
+  .price {
+    font-size: 20px;
+    font-weight: 800;
+  }
+  &:hover .icon {
+    background-color: $green;
+  }
+}   
+.btn-buy {
+  @include button-color($dark-green);
+  @extend %button;
+  border-color: $dark-green;
+  color: white;
+  &:hover {
+    @include button-color($green);
+    border-color: $black;
+  }
+}
+.aboutUs {
+  @include flex(center);
+  text-align: center;
+}
+footer {
+  @include flex(center);
+  padding: 16px 5%;
+  background-color: $black;
+  color: white;
+}
